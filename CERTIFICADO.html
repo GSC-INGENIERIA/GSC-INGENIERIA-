@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificado</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+        .certificado {
+            border: 3px solid black;
+            padding: 30px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="certificado">
+    <h2>GSC INGENIERIA & CAPACITACION</h2>
+    <p id="mensaje"></p>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const nombre = params.get("nombre");
+    const tipo = params.get("tipo");
+    const nota = params.get("nota");
+
+    let mensaje = "";
+
+    if (tipo === "aprobado") {
+        mensaje = `Se emite el certificado ORIGINAL a: <b>${nombre}</b><br>
+        del curso ASISTENTE TÉCNICO DE OBRAS.<br>
+        Nota obtenida: <b>${nota}</b>`;
+    } else {
+        mensaje = `Se emite el certificado de PARTICIPACIÓN a: <b>${nombre}</b><br>
+        del curso ASISTENTE TÉCNICO DE OBRAS.`;
+    }
+
+    document.getElementById("mensaje").innerHTML = mensaje;
+</script>
+
+</body>
+</html>
